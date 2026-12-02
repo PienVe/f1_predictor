@@ -2299,3 +2299,25 @@ position,points,grid,laps,status,driverNumber,driverCode,givenName,familyName,co
 8,4.0,20,50,Finished,55,SAI,Carlos,Sainz,williams,Williams,5272562.0,0 days 00:00:12.938000,12.0,49.0,0 days 00:01:36.716000,,,21,Las Vegas,2026,vegas,16.0,5,5.0,16.2,finished,1.0,0.0,0.0,10,16.0,5.0
 17,0.0,21,50,Finished,18,STR,Lance,Stroll,aston_martin,Aston Martin,5327977.0,0 days 00:01:08.353000,20.0,43.0,0 days 00:01:38.805000,,,21,Las Vegas,2026,vegas,17.8,5,18.0,16.3,finished,1.0,0.0,0.0,10,16.571428571428573,3.5
 1,25.0,1,50,Finished,3,VER,Max,Verstappen,red_bull,Red Bull,5259624.0,0 days 01:27:39.624000,9.0,50.0,0 days 00:01:36.450000,,,21,Las Vegas,2026,vegas,1.6,5,1.0,4.1,finished,1.0,0.0,0.0,10,1.6,5.0
+17,0.0,17,55,Lapped,23,ALB,Alexander,Albon,williams,Williams,5055053.0,0 days 00:00:16.844000,16.0,40.0,0 days 00:01:28.498000,,,22,Qatar,2026,losail,16.6,5,11.0,15.4,finished,1.0,0.0,0.0,10,14.857142857142858,3.5
+20,0.0,19,34,Retired,14,ALO,Fernando,Alonso,aston_martin,Aston Martin,,,19.0,20.0,0 days 00:01:29.309000,,,22,Qatar,2026,losail,17.0,5,7.0,17.9,incident,0.5,0.0,0.0,10,16.125,4.0
+1,25.0,2,57,Finished,12,ANT,Andrea Kimi,Antonelli,mercedes,Mercedes,5038209.0,0 days 01:23:58.209000,1.0,37.0,0 days 00:01:25.407000,,,22,Qatar,2026,losail,3.2,5,5.0,5.2,finished,1.0,0.0,0.0,10,3.2,5.0
+11,0.0,11,56,Lapped,87,BEA,Oliver,Bearman,haas,Haas F1 Team,5067619.0,0 days 00:00:29.410000,14.0,33.0,0 days 00:01:27.744000,,,22,Qatar,2026,losail,16.6,5,19.0,15.6,finished,1.0,0.0,0.0,10,15.625,4.0
+10,1.0,13,56,Lapped,5,BOR,Gabriel,Bortoleto,audi,Audi,5065224.0,0 days 00:00:27.015000,15.0,49.0,0 days 00:01:27.928000,,,22,Qatar,2026,losail,14.2,5,13.0,12.5,finished,1.0,0.0,0.0,10,13.333333333333334,4.5
+19,0.0,21,54,Lapped,77,BOT,Valtteri,Bottas,cadillac,Cadillac F1 Team,5054530.0,0 days 00:00:16.321000,22.0,12.0,0 days 00:01:30.563000,,,22,Qatar,2026,losail,19.8,5,,19.0,finished,1.0,0.0,0.0,10,19.0,3.0
+16,0.0,18,56,Lapped,51,CAM,Rafael,Camara,haas,Haas F1 Team,5133871.0,0 days 00:01:35.662000,13.0,39.0,0 days 00:01:27.596000,,,22,Qatar,2026,losail,18.0,2,,15.6,finished,1.0,0.0,0.0,2,18.0,2.0
+13,0.0,14,56,Lapped,43,COL,Franco,Colapinto,alpine,Alpine F1 Team,5083337.0,0 days 00:00:45.128000,9.0,48.0,0 days 00:01:26.722000,,,22,Qatar,2026,losail,15.2,5,14.0,13.3,finished,1.0,0.0,0.0,10,13.75,4.0
+14,0.0,12,56,Lapped,10,GAS,Pierre,Gasly,alpine,Alpine F1 Team,5084212.0,0 days 00:00:46.003000,10.0,43.0,0 days 00:01:27.292000,,,22,Qatar,2026,losail,11.4,5,16.0,13.3,finished,1.0,0.0,0.0,10,11.4,5.0
+8,4.0,5,57,Finished,6,HAD,Isack,Hadjar,red_bull,Red Bull,5097532.0,0 days 00:00:59.323000,4.0,53.0,0 days 00:01:26.406000,,,22,Qatar,2026,losail,8.6,5,18.0,5.1,finished,1.0,0.0,0.0,10,8.6,5.0
+6,8.0,9,57,Finished,44,HAM,Lewis,Hamilton,ferrari,Ferrari,5095727.0,0 days 00:00:57.518000,8.0,42.0,0 days 00:01:26.693000,,,22,Qatar,2026,losail,5.6,5,12.0,5.4,finished,1.0,0.0,0.0,10,5.6,5.0
+12,0.0,15,56,Lapped,27,HUL,Nico,Hülkenberg,audi,Audi,5074820.0,0 days 00:00:36.611000,12.0,39.0,0 days 00:01:27.533000,,,22,Qatar,2026,losail,10.8,5,20.0,12.5,finished,1.0,0.0,0.0,10,10.8,5.0
+9,2.0,10,56,Lapped,30,LAW,Liam,Lawson,rb,RB F1 Team,5060688.0,0 days 00:00:22.479000,11.0,56.0,0 days 00:01:27.296000,,,22,Qatar,2026,losail,8.8,5,9.0,12.0,finished,1.0,0.0,0.0,10,8.8,5.0
+7,6.0,7,57,Finished,16,LEC,Charles,Leclerc,ferrari,Ferrari,5096210.0,0 days 00:00:58.001000,6.0,52.0,0 days 00:01:26.471000,,,22,Qatar,2026,losail,5.2,5,8.0,5.4,finished,1.0,0.0,0.0,10,5.2,5.0
+22,0.0,8,12,Retired,41,LIN,Arvid,Lindblad,rb,RB F1 Team,,,21.0,6.0,0 days 00:01:30.561000,,,22,Qatar,2026,losail,15.2,5,,12.0,incident,0.5,0.0,0.0,10,14.25,4.0
+5,10.0,3,57,Finished,1,NOR,Lando,Norris,mclaren,McLaren,5077340.0,0 days 00:00:39.131000,3.0,41.0,0 days 00:01:26.171000,,,22,Qatar,2026,losail,3.4,5,4.0,5.1,finished,1.0,0.0,0.0,10,3.4,5.0
+18,0.0,22,55,Lapped,11,PER,Sergio,Pérez,cadillac,Cadillac F1 Team,5108070.0,0 days 00:01:09.861000,18.0,47.0,0 days 00:01:28.557000,,,22,Qatar,2026,losail,18.2,5,,19.0,finished,1.0,0.0,0.0,10,17.88888888888889,4.5
+3,15.0,4,57,Finished,81,PIA,Oscar,Piastri,mclaren,McLaren,5071226.0,0 days 00:00:33.017000,7.0,35.0,0 days 00:01:26.533000,,,22,Qatar,2026,losail,6.8,5,2.0,5.1,finished,1.0,0.0,0.0,10,6.8,5.0
+2,18.0,1,57,Finished,63,RUS,George,Russell,mercedes,Mercedes,5069685.0,0 days 00:00:31.476000,5.0,37.0,0 days 00:01:26.444000,,,22,Qatar,2026,losail,7.2,5,6.0,5.2,finished,1.0,0.0,0.0,10,7.2,5.0
+15,0.0,16,56,Lapped,55,SAI,Carlos,Sainz,williams,Williams,5116502.0,0 days 00:01:18.293000,17.0,56.0,0 days 00:01:28.539000,,,22,Qatar,2026,losail,14.2,5,3.0,15.4,finished,1.0,0.0,0.0,10,14.2,5.0
+21,0.0,20,25,Retired,18,STR,Lance,Stroll,aston_martin,Aston Martin,,,20.0,12.0,0 days 00:01:30.214000,,,22,Qatar,2026,losail,18.8,5,17.0,17.9,incident,0.5,0.0,0.0,10,18.0,3.5
+4,12.0,6,57,Finished,3,VER,Max,Verstappen,red_bull,Red Bull,5072463.0,0 days 00:00:34.254000,2.0,57.0,0 days 00:01:26.142000,,,22,Qatar,2026,losail,1.6,5,1.0,5.1,finished,1.0,0.0,0.0,10,1.6,5.0

@@ -11,7 +11,7 @@ import time
 Path('data').mkdir(parents=True, exist_ok=True)
 
 years = list(range(2025, 2027))
-#years = [2026]  # For now, only get data for 2024. Add other years once the CSV files are available.
+years = [2026]  # For now, only get data for 2024. Add other years once the CSV files are available.
 
 for year in years:
     print(f"Getting data for {year}...", flush=True)

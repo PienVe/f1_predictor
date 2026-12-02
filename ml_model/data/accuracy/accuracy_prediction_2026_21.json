@@ -1,0 +1,20 @@
+{
+  "drivers": 22,
+  "mean_absolute_error": 4.636363636363637,
+  "exact_position_accuracy_pct": 13.636363636363635,
+  "within_2_positions_pct": 36.36363636363637,
+  "predicted_winner": "VER",
+  "actual_winner": "VER",
+  "winner_correct": true,
+  "podium_correct_drivers": 2,
+  "podium_size": 3,
+  "podium_membership_accuracy_pct": 66.66666666666666,
+  "top10_correct_drivers": 7,
+  "top10_size": 10,
+  "top10_membership_accuracy_pct": 70.0,
+  "baseline_mae": 5.0,
+  "year": 2026,
+  "round": 21,
+  "prediction_file": "/Users/pien/Desktop/f1_predictor/ml_model/data/predictions/prediction_2026_21.csv",
+  "actual_file": "/Users/pien/Desktop/f1_predictor/ml_model/data/race_results_2026.csv"
+}
