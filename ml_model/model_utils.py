@@ -18,12 +18,14 @@ NUMERIC_FEATURES = [
     "finish_same_race_previous_year",
     "team_avg_finish_last_5",
     "special_start",
+    "technical_retirement_rate_last_10",
+    "technical_statuses_used_last_10"
 ]
 
 CATEGORICAL_FEATURES = [
     "driverCode",
     "constructorId",
-    "race",
+    "circuitId",
 ]
 
 FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES

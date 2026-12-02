@@ -10,8 +10,8 @@ import time
 
 Path('data').mkdir(parents=True, exist_ok=True)
 
-years = list(range(2024, 2025))
-years = [2026]  # For now, only get data for 2024. Add other years once the CSV files are available.
+years = list(range(2025, 2027))
+#years = [2026]  # For now, only get data for 2024. Add other years once the CSV files are available.
 
 for year in years:
     print(f"Getting data for {year}...", flush=True)
@@ -20,9 +20,16 @@ for year in years:
     race_schedule = ergast.get_race_schedule(year)
     race_results = []
 
-    for rnd, race in race_schedule['raceName'].items():
-        print(f"Round {rnd + 1}: {race} getting information...", flush=True)
-        round_number = rnd + 1
+    for _, scheduled_race in race_schedule.sort_values('round').iterrows():
+        round_number = int(scheduled_race['round'])
+        race = scheduled_race['raceName']
+        circuit_id = scheduled_race['circuitId']
+
+        print(
+            f"Round {round_number}: {race} getting information...",
+            flush=True
+        )
+
         time.sleep(2)
 
         response = ergast.get_race_results(
@@ -41,6 +48,7 @@ for year in years:
         temp = response.content[0].copy()
         temp['round'] = round_number
         temp['race'] = race.removesuffix(' Grand Prix')
+        temp['circuitId'] = circuit_id
         for col in ['position', 'points', 'grid', 'laps', 'status', 
                     'driverNumber', 'driverCode', 'givenName', 'familyName', 
                     'constructorId', 'constructorName', 'totalRaceTimeMillis', 
@@ -54,7 +62,7 @@ for year in years:
                      'constructorId', 'constructorName', 'totalRaceTimeMillis', 
                      'totalRaceTime', 'fastestLapRank', 'fastestLapNumber', 
                      'fastestLapTime', 'fastestLapAvgSpeedUnits', 'fastestLapAvgSpeed', 
-                     'round', 'race']]
+                     'round', 'race', 'circuitId']]
         race_results.append(temp)
         print("Race data received", flush=True)
 

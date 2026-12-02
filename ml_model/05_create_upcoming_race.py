@@ -318,20 +318,82 @@ def main():
         errors="raise",
     )
 
+        # Aanname: één ontbrekende positie wordt de laatste plek,
+    # maar alleen als alle overige posities precies 1 t/m N-1 zijn.
+    missing_grid = upcoming["grid"].isna()
+    number_of_drivers = len(upcoming)
+
+    known_positions = upcoming.loc[
+        ~missing_grid, "grid"
+    ].sort_values().tolist()
+
     if (
-        upcoming[["driverCode", "grid"]].isna().any().any()
-        or upcoming["driverCode"].fillna("").str.strip().eq("").any()
-        or upcoming["driverCode"].duplicated().any()
-        or upcoming["grid"].duplicated().any()
-        or upcoming["grid"].le(0).any()
-        or upcoming["grid"].mod(1).ne(0).any()
+        missing_grid.sum() == 1
+        and known_positions == list(range(1, number_of_drivers))
     ):
+        driver = upcoming.loc[
+            missing_grid, "driverCode"
+        ].iloc[0]
+
+        upcoming.loc[missing_grid, "grid"] = number_of_drivers
+
+        print(
+            f"LET OP: {driver} heeft geen positie bij de databron. "
+            f"P{number_of_drivers} wordt als aanname ingevuld; "
+            "dit is geen bevestigde startpositie.",
+            flush=True,
+        )
+
+    # Controleer afzonderlijk wat er eventueel ontbreekt
+    checks = pd.DataFrame({
+        "ontbrekende_coureurcode": (
+            upcoming["driverCode"]
+            .fillna("")
+            .str.strip()
+            .eq("")
+        ),
+        "dubbele_coureurcode": (
+            upcoming["driverCode"].duplicated(keep=False)
+        ),
+        "ontbrekende_startpositie": upcoming["grid"].isna(),
+        "startpositie_nul_of_negatief": upcoming["grid"].le(0),
+        "startpositie_geen_geheel_getal": (
+            upcoming["grid"].notna()
+            & upcoming["grid"].mod(1).ne(0)
+        ),
+        "dubbele_startpositie": (
+            upcoming["grid"].notna()
+            & upcoming["grid"].duplicated(keep=False)
+        ),
+    })
+
+    invalid = checks.any(axis=1)
+
+    if invalid.any():
+        print("\nOntvangen opstelling:")
+        print(upcoming.to_string(index=False))
+
+        print("\nProblemen per ongeldige rij:")
+
+        for index in upcoming.index[invalid]:
+            reasons = checks.columns[
+                checks.loc[index].to_numpy(dtype=bool)
+            ].tolist()
+
+            print(
+                f"Coureur {upcoming.loc[index, 'driverCode']}, "
+                f"positie {upcoming.loc[index, 'grid']}: "
+                f"{', '.join(reasons)}"
+            )
+
         raise ValueError(
-            "De ontvangen opstelling bevat ontbrekende of "
-            "ongeldige gegevens. Het CSV-bestand is niet gewijzigd."
+            "Ongeldige opstelling ontvangen. "
+            "Het CSV-bestand is niet gewijzigd."
         )
 
     upcoming["grid"] = upcoming["grid"].astype(int)
+
+    # Deze regels moeten buiten het bovenstaande if-blok staan
     upcoming["year"] = year
     upcoming["round"] = round_number
     upcoming["race"] = race_name.removesuffix(" Grand Prix")

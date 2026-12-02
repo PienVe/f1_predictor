@@ -238,6 +238,48 @@ print(
     .to_string()
 )
 
+# Chronologisch sorteren vóór de historische berekening
+all_results = all_results.sort_values(
+    ["year", "round", "driverCode"]
+).reset_index(drop=True)
+
+# Een onbekende status is geen bevestigde technische uitval
+# en ook geen bevestigde race zonder technisch probleem.
+technical_retirement = (
+    all_results["status_category"]
+    .eq("technical")
+    .astype(float)
+    .where(all_results["status_category"].ne("unknown"))
+)
+
+all_results["technical_retirement"] = technical_retirement
+
+# Alleen eerdere races tellen mee
+all_results["technical_retirement_rate_last_10"] = (
+    all_results.groupby("driverCode")["technical_retirement"]
+    .transform(
+        lambda values: (
+            values.shift(1)
+            .rolling(window=10, min_periods=1)
+            .mean()
+        )
+    )
+)
+
+# Aantal bekende statussen waarop de frequentie is gebaseerd
+all_results["technical_statuses_used_last_10"] = (
+    all_results.groupby("driverCode")["technical_retirement"]
+    .transform(
+        lambda values: (
+            values.shift(1)
+            .rolling(window=10, min_periods=0)
+            .count()
+        )
+    )
+    .astype(int)
+)
+
+
 # Zorg dat de resultaten chronologisch staan
 all_results = all_results.sort_values(
     ['year', 'round', 'driverCode']
