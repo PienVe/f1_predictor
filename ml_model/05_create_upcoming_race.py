@@ -318,7 +318,7 @@ def main():
         errors="raise",
     )
 
-        # Aanname: één ontbrekende positie wordt de laatste plek,
+    # Aanname: één ontbrekende positie wordt de laatste plek,
     # maar alleen als alle overige posities precies 1 t/m N-1 zijn.
     missing_grid = upcoming["grid"].isna()
     number_of_drivers = len(upcoming)
@@ -397,6 +397,7 @@ def main():
     upcoming["year"] = year
     upcoming["round"] = round_number
     upcoming["race"] = race_name.removesuffix(" Grand Prix")
+    upcoming["circuitId"] = selected_race["circuitId"]
 
     upcoming = (
         upcoming[
@@ -407,6 +408,7 @@ def main():
                 "driverCode",
                 "constructorId",
                 "grid",
+                "circuitId"
             ]
         ]
         .sort_values(["grid", "driverCode"])
